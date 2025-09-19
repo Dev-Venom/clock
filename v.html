@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi Time Zone Digital Clock</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #222;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .clocks {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .clock {
+      background: #333;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #111;
+      padding: 1.5rem 2.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .zone {
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+      font-weight: bold;
+    }
+    .time {
+      font-size: 2.3rem;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Digital Clock - Multiple Time Zones</h1>
+  <div class="clocks" id="clocks"></div>
+  <script>
+    // List of time zones to display
+    const timeZones = [
+      { label: "UTC", zone: "UTC" },
+      { label: "New York (EST)", zone: "America/New_York" },
+      { label: "London (BST/GMT)", zone: "Europe/London" },
+      { label: "Dubai (GST)", zone: "Asia/Dubai" },
+      { label: "Mumbai (IST)", zone: "Asia/Kolkata" },
+      { label: "Singapore", zone: "Asia/Singapore" },
+      { label: "Tokyo (JST)", zone: "Asia/Tokyo" },
+      { label: "Sydney (AEST)", zone: "Australia/Sydney" }
+    ];
+
+    function updateClocks() {
+      const clocksDiv = document.getElementById('clocks');
+      clocksDiv.innerHTML = '';
+      timeZones.forEach(({label, zone}) => {
+        const now = new Date();
+        // Format time in the desired time zone
+        const timeStr = now.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+          timeZone: zone
+        });
+        const clockDiv = document.createElement('div');
+        clockDiv.className = 'clock';
+        clockDiv.innerHTML = `
+          <div class="zone">${label}</div>
+          <div class="time">${timeStr}</div>
+        `;
+        clocksDiv.appendChild(clockDiv);
+      });
+    }
+
+    updateClocks(); // initial call
+    setInterval(updateClocks, 1000); // update every second
+  </script>
+</body>
+</html>
